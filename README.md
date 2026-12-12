@@ -20,7 +20,7 @@ Pour publier à la racine du compte, nommer le dépôt `MandaDev123.github.io`.
 
 - Contenu, coordonnées, liens et projets : `index.html`.
 - Couleurs, espacements et affichage mobile : `styles.css` (variables dans `:root`).
-- Animations d’entrée, effets de survol et portrait interactif : `motion.css` et `script.js`. Les animations décoratives d’accueil s’arrêtent après quelques secondes. Le réglage système de réduction des mouvements est respecté, y compris lorsqu’il change pendant la visite.
+- Animations d’entrée et effets de survol discrets : `motion.css` et `script.js`. Le réglage système de réduction des mouvements est respecté, y compris lorsqu’il change pendant la visite.
 - Menu mobile et navigation active : `script.js`.
 - Photo : `assets/portrait.jpg`.
 - CV à télécharger : `assets/CV-Miarimanda-Rakotomandimby.pdf`.

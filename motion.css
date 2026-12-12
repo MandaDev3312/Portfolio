@@ -1,71 +1,36 @@
-/* Motion is progressive: all content remains visible without JavaScript. */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  width: min(65vw, 650px); aspect-ratio: 1; right: -20px; top: -30px;
-  background: radial-gradient(ellipse, #d9e7a85c, transparent 68%);
+/* Motion is progressive and restrained: all content remains visible without JavaScript. */
+.featured-card, .project-card, .skills-grid article, .timeline article {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.hero h1 .serif { width: fit-content; position: relative; }
-.hero h1 .serif::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -8px;
-  height: 7px; background: var(--lime); border-radius: 50%; z-index: -1;
-  transform-origin: left;
-}
-.photo-frame { transition: transform .45s ease, box-shadow .45s ease; }
-.button { position: relative; overflow: hidden; }
-.button::after {
-  content: ''; position: absolute; inset: -60% -30%; pointer-events: none;
-  background: linear-gradient(110deg, transparent 40%, #ffffff28 50%, transparent 60%);
-  transform: translateX(-100%);
-}
-.button > span, .text-link > span, .nav-contact > span {
-  display: inline-block; transition: transform .25s ease;
-}
-.button:hover > span, .button:focus-visible > span,
-.text-link:hover > span, .text-link:focus-visible > span { transform: translate(3px, -2px); }
-.project-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-.project-art > :not(.art-top):not(.art-caption) { transition: translate .4s ease; }
-.project-card:focus-within { border-color: #819b40; }
-.project-card:focus-within .project-art > :not(.art-top):not(.art-caption) { translate: 0 -5px; }
+.button > span, .text-link > span { display: inline-block; transition: transform .2s ease; }
+.button:hover > span, .text-link:hover > span { transform: translate(2px, -2px); }
+.featured-card:focus-within, .project-card:focus-within { border-color: #93c5fd; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: hero-enter .85s cubic-bezier(.2,.7,.2,1) both; }
-  .hero-copy > :nth-child(2) { animation-delay: .12s; }
-  .hero-copy > :nth-child(3) { animation-delay: .24s; }
-  .hero-copy > :nth-child(4) { animation-delay: .36s; }
-  .hero-copy > :nth-child(5) { animation-delay: .48s; }
-  .hero-visual { animation: portrait-enter 1.15s cubic-bezier(.2,.7,.2,1) .15s both; }
-  .hero h1 .serif::after { animation: underline-enter .85s cubic-bezier(.2,.7,.2,1) .7s both; }
-  .hero-visual::before { animation: accent-turn 1.5s cubic-bezier(.2,.7,.2,1) .3s both; }
-  .code-label { animation: label-float 1.7s ease-in-out 1.25s 2; }
-  .hero .dot { animation: dot-pulse 1.5s ease-out .4s 3; }
-  .hero .primary::after { animation: button-shine 1.2s ease 1.2s; }
-  .button:hover::after, .button:focus-visible::after { animation: button-shine .75s ease; }
+  .hero-copy > * { animation: fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .hero-copy > :nth-child(4) { animation-delay: .24s; }
+  .hero-copy > :nth-child(5) { animation-delay: .32s; }
+  .hero-visual { animation: fade-up .9s cubic-bezier(.2,.7,.2,1) .15s both; }
+  .status-dot { animation: dot-pulse 2s ease-out .5s 3; }
 }
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-visual .photo-frame {
-    transform: perspective(900px) rotateX(var(--portrait-x, 0deg)) rotateY(var(--portrait-y, 0deg));
-  }
-  .hero-visual:hover .photo-frame { box-shadow: 0 20px 45px #244d3e20; }
-  .project-card:hover { transform: translateY(-7px); border-color: #a7b692; box-shadow: 0 18px 35px #273d2217; }
-  .project-card:hover .project-art > :not(.art-top):not(.art-caption) { translate: 0 -5px; }
-  .project-card:hover .chart-bars i { animation: bar-rise .7s ease both; transform-origin: bottom; }
-  .project-card:hover .chart-bars i:nth-child(2n) { animation-delay: .1s; }
-  .project-card:hover .chart-bars i:nth-child(3n) { animation-delay: .2s; }
+  .button:hover { transform: translateY(-1px); }
+  .featured-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgb(15 23 42 / 5%), 0 18px 40px rgb(15 23 42 / 10%); }
+  .project-card:hover, .skills-grid article:hover { transform: translateY(-3px); border-color: #cbd5e1; box-shadow: 0 12px 28px rgb(15 23 42 / 7%); }
+  .featured-card:hover .chart-bars i { animation: bar-rise .6s ease both; transform-origin: bottom; }
+  .featured-card:hover .chart-bars i:nth-child(2n) { animation-delay: .08s; }
+  .featured-card:hover .chart-bars i:nth-child(3n) { animation-delay: .16s; }
+  .featured-card:hover .progress span { animation: progress-fill .8s ease both; transform-origin: left; }
 }
-@keyframes hero-enter { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes portrait-enter { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes underline-enter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes accent-turn { from { opacity: 0; transform: rotate(-65deg) scale(.7); } to { opacity: 1; transform: rotate(0) scale(1); } }
-@keyframes label-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(-2deg); } }
-@keyframes dot-pulse { 0% { box-shadow: 0 0 0 0 #78934955; } 100% { box-shadow: 0 0 0 10px #78934900; } }
-@keyframes button-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dot-pulse { 0% { box-shadow: 0 0 0 0 rgb(22 163 74 / 40%); } 100% { box-shadow: 0 0 0 9px rgb(22 163 74 / 0%); } }
 @keyframes bar-rise { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
-@media (max-width: 560px) {
-  .hero::before { width: 100%; right: 0; top: 30px; }
-}
+@keyframes progress-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero h1 .serif::after { transform: none; }
-  .photo-frame, .project-card, .button > span, .text-link > span { transform: none !important; }
-  .project-art > :not(.art-top):not(.art-caption) { translate: none !important; }
+  .featured-card, .project-card, .skills-grid article, .button > span, .text-link > span { transform: none !important; }
 }
