@@ -9,10 +9,10 @@ Ouvrir `index.html` dans un navigateur. Le site fonctionne directement depuis le
 ## Déployer sur GitHub Pages
 
 1. Créer un dépôt GitHub, par exemple `portfolio`.
-2. Y ajouter `index.html`, `styles.css`, `script.js`, `.nojekyll` et le dossier `assets` complet. Le dossier `assets` contient notamment le CV téléchargeable et la photo.
+2. Y ajouter `index.html`, `styles.css`, `motion.css`, `script.js`, `.nojekyll` et le dossier `assets` complet. Le dossier `assets` contient notamment le CV téléchargeable et la photo.
 3. Dans le dépôt, ouvrir **Settings → Pages**.
 4. Sélectionner **Deploy from a branch**, puis la branche **main** et le dossier **/ (root)**. Enregistrer.
-5. Une fois le déploiement terminé, GitHub affiche l’adresse du site dans cette même page. Pour le compte indiqué dans le CV et un dépôt `portfolio`, l’adresse sera `https://mandadev123.github.io/portfolio/`.
+5. Une fois le déploiement terminé, GitHub affiche l’adresse du site dans cette même page. Pour le compte indiqué dans le CV et un dépôt `portfolio`, l’adresse sera `https://MandaDev3312.github.io/portfolio/`.
 
 Pour publier à la racine du compte, nommer le dépôt `MandaDev123.github.io`.
 
@@ -20,6 +20,7 @@ Pour publier à la racine du compte, nommer le dépôt `MandaDev123.github.io`.
 
 - Contenu, coordonnées, liens et projets : `index.html`.
 - Couleurs, espacements et affichage mobile : `styles.css` (variables dans `:root`).
+- Animations d’entrée, effets de survol et portrait interactif : `motion.css` et `script.js`. Les animations décoratives d’accueil s’arrêtent après quelques secondes. Le réglage système de réduction des mouvements est respecté, y compris lorsqu’il change pendant la visite.
 - Menu mobile et navigation active : `script.js`.
 - Photo : `assets/portrait.jpg`.
 - CV à télécharger : `assets/CV-Miarimanda-Rakotomandimby.pdf`.
